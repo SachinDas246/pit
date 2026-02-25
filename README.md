@@ -18,13 +18,154 @@ PIT is a terminal-based project management CLI tool inspired by Git's command de
 
 ## Installation
 
+You can download prebuilt binaries from the GitHub Releases page, or build from source.
+
+### Build from Source
+
+Make sure you have Go installed:
+
+go version
+
+(Go 1.18 or newer recommended)
+
+### Production Build Commands
+
+All builds will be output to the dist folder.
+
+#### Windows (64-bit)
+
+Run in Windows CMD:
+
+```bash
+if not exist dist mkdir dist
+go build -ldflags="-s -w" -trimpath -o dist\pit.exe
+```
+
+Output:
+
+```bash
+dist\pit.exe
+```
+
+#### Linux (64-bit)
+
+Run in Windows CMD:
+
+```bash
+if not exist dist mkdir dist
+set GOOS=linux
+set GOARCH=amd64
+go build -ldflags="-s -w" -trimpath -o dist\pit-linux-amd64
+```
+
+Output:
+
+```bash
+dist\pit-linux-amd64
+```
+
+#### macOS Intel (amd64)
+
+Run in Windows CMD:
+
+```bash
+if not exist dist mkdir dist
+set GOOS=darwin
+set GOARCH=amd64
+go build -ldflags="-s -w" -trimpath -o dist\pit-darwin-amd64
+```
+
+Output:
+
+```bash
+dist\pit-darwin-amd64
+```
+
+#### macOS Apple Silicon (M1/M2/M3/M4)
+
+Run in Windows CMD:
+
+```bash
+if not exist dist mkdir dist
+set GOOS=darwin
+set GOARCH=arm64
+go build -ldflags="-s -w" -trimpath -o dist\pit-darwin-arm64
+```
+
+Output:
+
+```bash
+dist\pit-darwin-arm64
+```
+
+#### Build All Platforms (Windows CMD)
+
+```bash
+if not exist dist mkdir dist
+
+set GOOS=windows
+set GOARCH=amd64
+go build -ldflags="-s -w" -trimpath -o dist\pit.exe
+
+set GOOS=linux
+set GOARCH=amd64
+go build -ldflags="-s -w" -trimpath -o dist\pit-linux-amd64
+
+set GOOS=darwin
+set GOARCH=amd64
+go build -ldflags="-s -w" -trimpath -o dist\pit-darwin-amd64
+
+set GOOS=darwin
+set GOARCH=arm64
+go build -ldflags="-s -w" -trimpath -o dist\pit-darwin-arm64
+```
+
+#### Development Build
+
+For quick local builds:
+
+```bash
+go build -o pit
+```
+
+#### Run
+
+Windows:
+
+```bash
+pit.exe
+```
+
+Linux/macOS:
+
+```bash
+./pit
+```
+
+#### Project Structure
+
+````bash
+pit/
+├ main.go
+├ go.mod
+├ dist/
+└ README.md
+Production Build Flags Explained
+-ldflags="-s -w"
+
+Removes debug information to reduce binary size.
+
+-trimpath
+
+Removes local file paths from the binary for clean production builds.
+
 ### From Source
 
 ```bash
 git clone https://github.com/SachinDas246/pit.git
 cd pit
 go build -o pit
-```
+````
 
 Move the binary to your PATH:
 
@@ -169,18 +310,6 @@ Contributions are welcome! The codebase is designed to be:
 ## License
 
 MIT License - feel free to use this project however you'd like!
-
-## Roadmap
-
-Future enhancements being considered:
-
-- [ ] Remote sync
-- [ ] Git integration
-- [ ] Tags and labels
-- [ ] Deadlines and priorities
-- [ ] TUI interface
-- [ ] Export/import support
-- [ ] Plugin system
 
 ## Support
 
